@@ -1,0 +1,19 @@
+From: Billing Department <billing@micros0ft-invoices.com>
+To: finance@example.com
+Reply-To: payments@quick-settle.biz
+Subject: Final Notice: Overdue Invoice #INV-9042 - Urgent Payment Required
+Date: Tue, 09 Dec 2026 08:30:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Authentication-Results: mx.example.com; spf=softfail; dkim=none; dmarc=fail
+
+Hello,
+
+This is your final notice regarding an overdue invoice (#INV-9042).
+To avoid legal action, please send an urgent payment via wire transfer or gift cards within 24 hours.
+
+View invoice details and confirm your bank account details:
+https://bit.ly/49invoice-pay
+
+Regards,
+Accounts Receivable

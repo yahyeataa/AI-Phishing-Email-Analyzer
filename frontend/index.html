@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Phishing Email Analyzer</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🛡️</span>
+        <div>
+          <h1>AI Phishing Email Analyzer</h1>
+          <p class="subtitle">Hybrid heuristic + Gemini AI inspection for raw emails and <code>.eml</code> files</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card input-card">
+        <h2>Analyze an Email</h2>
+
+        <form id="analyze-form">
+          <label for="raw-email" class="field-label">Paste Raw Email (headers + body)</label>
+          <textarea
+            id="raw-email"
+            name="raw_email"
+            rows="12"
+            placeholder="From: security@paypa1-support.com&#10;Subject: Urgent: Account Suspended&#10;&#10;Your account will be suspended within 24 hours..."
+          ></textarea>
+
+          <div class="divider"><span>OR</span></div>
+
+          <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload .eml file">
+            <input type="file" id="eml-file" accept=".eml,message/rfc822" hidden />
+            <p id="file-label">Drop an <strong>.eml</strong> file here or <span class="link-text">browse</span></p>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="analyze-btn" class="btn btn-primary">Analyze Email</button>
+            <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+
+        <div id="error-banner" class="error-banner hidden" role="alert"></div>
+      </section>
+
+      <section id="results-card" class="card results-card hidden" aria-live="polite">
+        <div class="results-header">
+          <h2>Analysis Result</h2>
+          <span id="verdict-badge" class="badge"></span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-block">
+            <div class="metric-label">
+              <span>Heuristic Risk Score</span>
+              <strong id="risk-score-value">0 / 100</strong>
+            </div>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="risk-meter-track">
+              <div id="risk-meter-fill" class="meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="metric-block">
+            <div class="metric-label">
+              <span>Confidence</span>
+              <strong id="confidence-value">0%</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Detected Signals &amp; Reasons</h3>
+          <ul id="reasons-list" class="reasons-list"></ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>AI Explanation</h3>
+          <p id="ai-explanation" class="detail-text"></p>
+        </div>
+
+        <div class="detail-section action-box">
+          <h3>Recommended Action</h3>
+          <p id="recommended-action" class="detail-text"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/ui.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

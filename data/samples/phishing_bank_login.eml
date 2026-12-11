@@ -1,0 +1,30 @@
+From: PayPal Security <security@paypa1-support.com>
+To: customer@example.com
+Reply-To: verify-account@external-mail.org
+Subject: Urgent Action Required: Your Account Will Be Suspended
+Date: Tue, 09 Dec 2026 08:15:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="bankboundary"
+Authentication-Results: mx.example.com; spf=fail; dkim=fail; dmarc=fail
+
+--bankboundary
+Content-Type: text/plain; charset=utf-8
+
+Dear Customer,
+
+We detected unauthorized access on your account. Your account will be suspended within 24 hours unless you verify your password immediately.
+
+Sign in here: http://192.168.45.12/paypal/login
+
+PayPal Security Team
+--bankboundary
+Content-Type: text/html; charset=utf-8
+
+<html>
+<body>
+  <p>Dear Customer,</p>
+  <p>We detected unauthorized access on your account. Your account will be suspended within 24 hours.</p>
+  <p>Please <a href="http://192.168.45.12/paypal/login">https://www.paypal.com/verify</a> to verify your password immediately.</p>
+</body>
+</html>
+--bankboundary--

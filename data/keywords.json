@@ -1,0 +1,70 @@
+{
+  "categories": {
+    "urgency": {
+      "weight": 12,
+      "max_matches": 2,
+      "keywords": [
+        "within 24 hours",
+        "within 48 hours",
+        "immediately",
+        "urgent action required",
+        "action required",
+        "expires today",
+        "final notice",
+        "act now",
+        "last warning",
+        "respond immediately",
+        "limited time"
+      ]
+    },
+    "threats": {
+      "weight": 18,
+      "max_matches": 2,
+      "keywords": [
+        "account suspended",
+        "account will be suspended",
+        "will be terminated",
+        "account locked",
+        "unauthorized access",
+        "suspicious activity",
+        "security alert",
+        "legal action",
+        "permanently closed",
+        "compromised"
+      ]
+    },
+    "credential_requests": {
+      "weight": 22,
+      "max_matches": 2,
+      "keywords": [
+        "verify your password",
+        "confirm your password",
+        "verify your account",
+        "update your credentials",
+        "sign in to verify",
+        "enter your pin",
+        "confirm your identity",
+        "reset your password",
+        "verify your identity",
+        "login details"
+      ]
+    },
+    "money_requests": {
+      "weight": 20,
+      "max_matches": 2,
+      "keywords": [
+        "wire transfer",
+        "gift cards",
+        "gift card",
+        "urgent payment",
+        "overdue invoice",
+        "bank account details",
+        "routing number",
+        "bitcoin",
+        "crypto wallet",
+        "western union",
+        "payment required"
+      ]
+    }
+  }
+}

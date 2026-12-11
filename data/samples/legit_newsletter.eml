@@ -1,0 +1,30 @@
+From: GitHub Changelog <changelog@github.com>
+To: developer@example.com
+Subject: What's new in GitHub Actions - December Edition
+Date: Tue, 09 Dec 2026 07:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="newsletterboundary"
+Authentication-Results: mx.example.com; spf=pass; dkim=pass; dmarc=pass
+
+--newsletterboundary
+Content-Type: text/plain; charset=utf-8
+
+Hi there,
+
+Here is a summary of this month's improvements to GitHub Actions, dependency caching, and runner performance.
+
+Read the full release notes: https://github.blog/changelog/
+
+Thanks,
+The GitHub Team
+--newsletterboundary
+Content-Type: text/html; charset=utf-8
+
+<html>
+<body>
+  <h2>What's new in GitHub Actions</h2>
+  <p>Check out the latest improvements to dependency caching and runner performance.</p>
+  <p><a href="https://github.blog/changelog/">Read the full release notes</a></p>
+</body>
+</html>
+--newsletterboundary--
