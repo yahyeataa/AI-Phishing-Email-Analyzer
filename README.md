@@ -1,15 +1,52 @@
 # AI Phishing Email Analyzer
 
-A FastAPI + vanilla JavaScript web application that analyzes raw emails or `.eml` files using a hybrid pipeline: deterministic security heuristics combined with Google Gemini structured JSON classification.
+A web application that analyzes an email and classifies it as **Phishing**, **Suspicious**, or **Legitimate**. It combines rule-based checks (sender and header analysis, link inspection, keyword detection) with a Google Gemini AI assessment, and falls back to rule-based analysis if the AI is unavailable.
+
+## Demo
+
+<video src="docs/demo_video.mp4" controls width="100%"></video>
+
+If the video does not render in your viewer, you can [watch or download the demo video](docs/demo_video.mp4).
 
 ## Features
-- **Input modes:** Paste raw email text (headers + body) or upload/drag-and-drop an `.eml` file (capped at 1 MB).
-- **Safe static inspection:** Never renders HTML, executes scripts, or fetches/visits links from analyzed emails.
-- **Parallel heuristic checks:**
-  - Header checks (`From` vs. `Reply-To` domain mismatch, sender lookalike domains, SPF/DKIM/DMARC `Authentication-Results`)
-  - URL analysis (IP-address URLs, URL shorteners, mismatched anchor text vs. `href`, lookalike domains, excessive subdomains)
-  - Keyword detection (configurable urgency, threats, credential requests, and financial requests in `data/keywords.json`)
-- **AI classification + graceful fallback:** Uses `google-genai` structured JSON output and falls back cleanly to heuristic-only scoring if `GEMINI_API_KEY` is missing or an API call fails.
+- Paste a raw email or upload an `.eml` file
+- Three verdicts: **Phishing**, **Suspicious**, **Legitimate**
+- Risk score from 0 to 100
+- Header checks: Reply-To mismatch, SPF / DKIM / DMARC results
+- URL checks: IP-address links, URL shorteners, mismatched link text, lookalike domains
+- Keyword detection for urgency, threats, credential requests, and money requests
+- AI explanation and recommended action from Gemini
+- Graceful fallback to heuristic-only analysis if the API key is missing or the AI call fails
+- Links and HTML from analyzed emails are never fetched or rendered
+
+## How It Works
+
+```
+Raw email (paste or .eml)
+        │
+        ▼
+    Parser ──► Header checker ─┐
+               URL analyzer  ──┼──► Heuristic scorer (0–100)
+               Keyword detector┘            │
+                                            ▼
+                                 Gemini AI classifier
+                                            │
+                                            ▼
+                                 Verdict logic ──► Phishing / Suspicious / Legitimate
+```
+| Verdict | Condition |
+|---|---|
+| **Phishing** | Risk score ≥ 70, or AI says Phishing with confidence ≥ 0.8 |
+| **Suspicious** | Risk score 40–69, or AI and heuristics disagree |
+| **Legitimate** | Risk score < 40 and AI agrees |
+
+## Tech Stack
+
+- **Backend:** Python 3.11+, FastAPI, Pydantic v2, Uvicorn
+- **AI:** Google Gemini API (`google-genai`)
+- **Frontend:** HTML, CSS, vanilla JavaScript (no build step)
+- **Email parsing:** Python standard library `email`
+- **Testing:** pytest
 
 ## Quick Start
 
